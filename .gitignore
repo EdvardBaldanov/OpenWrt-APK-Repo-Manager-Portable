@@ -1,0 +1,22 @@
+# Alpine Repo Manager - Git Ignore
+secret.pem
+public.pem
+update.log
+cron_error.log
+*.apk
+*.ipk
+**/__pycache__/
+gemini.md
+venv/
+www/
+dist/
+.tmp_repo/
+*.sig
+*.stamps
+dashboard.dist
+dashboard.build
+dashboard.onefile-build
+alpine-repo-manager
+repo_tracking.list
+repo_sources.json
+config.json
