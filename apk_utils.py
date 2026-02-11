@@ -37,7 +37,7 @@ def generate_apk_index(output_file: str, package_files: List[str], description: 
     """
     Генерирует индекс packages.adb из списка APK-пакетов.
     """
-    args = ["mkndx", "--output", output_file]
+    args = ["mkndx", "--output", output_file, "--allow-untrusted"]
     if description:
         args.extend(["--description", description])
     

@@ -87,6 +87,8 @@ SOURCES_JSON = BASE_DIR / "repo_sources.json"
 TRACKING_LIST = BASE_DIR / "repo_tracking.list"
 LOG_FILE = BASE_DIR / "update.log"
 KEYS_DIR = BASE_DIR
+USIGN_SECRET_KEY = KEYS_DIR / "repo_key.key"
+USIGN_PUBLIC_KEY = KEYS_DIR / "repo_key.pub"
 REPO_STORAGE_DIR = BASE_DIR / "www"
 
 def ensure_folders():
@@ -118,8 +120,7 @@ def ensure_folders():
     
     if not secret_key.exists():
         print("🔑 Секретный ключ (PEM) не найден. Рекомендуется сгенерировать новую пару Ed25519 PEM-ключей для Alpine.")
-        # Alpine uses Ed25519 PEM keys. Logic will be in apk_manager.py
-    else:
-        # Если секретный ключ есть, но публичный пропал
-        if not public_key.exists():
-            print("⚠️ Публичный ключ (PEM) отсутствует.")
+    
+    # usign keys
+    if not USIGN_SECRET_KEY.exists():
+        print("🔑 Секретный ключ (usign) не найден. Будет сгенерирован автоматически.")

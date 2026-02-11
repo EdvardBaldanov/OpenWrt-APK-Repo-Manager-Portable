@@ -51,7 +51,7 @@ def require_auth():
     # Но before_request срабатывает до выбора роута.
     # Проверяем, если ли такой файл физически в REPO_STORAGE_DIR
     potential_file = os.path.join(str(paths.REPO_STORAGE_DIR), request.path.lstrip('/'))
-    if os.path.isfile(potential_file) or request.path == '/public.pem':
+    if os.path.isfile(potential_file) or request.path == '/public.pem' or request.path == '/repo_key.pub':
         return None
 
     auth = request.authorization
